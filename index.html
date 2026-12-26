@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Tutoriels des tableaux de bord</title>
+<style>
+:root{--cyan:#00AAC3;--cobalt:#005F7D;--encre:#23282B;--filet:#D3DBDE;--pale:#E1F4F7;--taupe:#786E64;--m:56px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:17px/1.55 Arial,Helvetica,sans-serif;color:var(--encre);background:#fff;border-top:6px solid var(--cyan)}
+main{max-width:1000px;margin:0 auto;padding:44px var(--m) 72px}
+h1{font:700 46px/1.1 "Trebuchet MS","Segoe UI",sans-serif;color:var(--cobalt);text-wrap:balance}
+.intro{margin-top:20px;max-width:38em;font-size:20px;line-height:1.5}
+h2{margin-top:48px;font:700 24px/1.2 "Trebuchet MS","Segoe UI",sans-serif;color:var(--cobalt)}
+ul{list-style:none;margin-top:12px;border-top:1px solid var(--filet)}
+li{border-bottom:1px solid var(--filet)}
+a{display:grid;grid-template-columns:300px 1fr;gap:6px 32px;padding:20px 12px;text-decoration:none;color:inherit}
+a:hover{background:var(--pale)} a:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+a b{font-size:19px;line-height:1.35;color:var(--cobalt);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+[hidden]{display:none}
+#ici ul{background:var(--pale)}
+footer{margin-top:48px;color:var(--taupe);font-size:15px}
+@media(max-width:700px){:root{--m:20px}h1{font-size:34px}.intro{font-size:18px}a{grid-template-columns:1fr;padding:18px 0}}
+</style></head><body><main>
+<h1>Tutoriels des tableaux de bord</h1>
+<p class="intro">Une situation, quelques écrans, la marche à suivre. Quelques minutes chacun, sur ordinateur ou sur téléphone.</p>
+<section id="ici" hidden><h2>Pour la page que vous consultiez</h2>
+<ul></ul></section>
+<section><h2>Tableau de bord LOLPOP</h2>
+<ul>
+<li id="carburant"><a href="carburant/"><b>Contrôler les pleins de ma base</b><span>La page Carburant dit par où commencer, puis quoi demander. On suit ici une ambulance du « Bureau 84 », de son score de traçabilité à la question à poser.</span></a></li>
+</ul></section>
+<section><h2>Autres tableaux de bord</h2>
+<ul>
+<li id="crp"><a href="crp/"><b>Préparer la journée avec Régulation CRP</b><span>Samedi 26 décembre, « Régulation 21 ». La consigne signale un créneau trop chargé lundi : on le suit, de la case rouge aux missions à déplacer.</span></a></li>
+</ul></section>
+<footer>Lieux, équipes et personnes portent des noms fictifs, et les montants en euros sont fictifs.</footer>
+</main>
+<script>
+// Depuis un tableau de bord : « ?page=carburant » met le tutoriel de cette page en premier.
+(function(){var p=new URLSearchParams(location.search).get("page"),l=p&&/^[a-z-]+$/.test(p)&&document.getElementById(p);if(!l||l.tagName!=="LI")return;
+var b=document.getElementById("ici"),s=l.closest("section");b.querySelector("ul").appendChild(l);b.hidden=false;if(!s.querySelector("li"))s.hidden=true})()
+</script></body></html>

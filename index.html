@@ -23,6 +23,11 @@ footer{margin-top:48px;color:var(--taupe);font-size:15px}
 <p class="intro">Une page par sujet : une situation suivie à l'écran, du premier chiffre à la décision. Chaque page se lit seule, sur ordinateur ou sur téléphone, et son sommaire permet de reprendre où vous en étiez.</p>
 <section id="ici" hidden><h2>Pour la page que vous consultiez</h2>
 <ul></ul></section>
+<section><h2>Objectifs et indicateurs</h2>
+<ul>
+<li id="objectifs"><a href="objectifs/"><b>Les deux objectifs de LOLPOP : ponctualité et CA/TTE</b><span>La ponctualité mesure le service rendu au patient, le CA/TTE ce que rapporte une heure de travail roulant. Voici la règle de chacun, cas par cas. La définition des autres indicateurs est dans la page « Arbre des indicateurs ».</span></a></li>
+<li id="arbre-des-indicateurs"><a href="arbre-des-indicateurs/"><b>L’arbre des indicateurs de LOLPOP</b><span>Les 51 indicateurs du catalogue de LOLPOP, rangés en 10 thèmes, au service des deux objectifs : le CA/TTE et la ponctualité. Pour chacun, son nom complet, son unité, sa définition et son libellé à l’écran.</span></a></li>
+</ul></section>
 <section><h2>LOLPOP</h2>
 <ul>
 <li id="lolpop"><a href="lolpop/"><b>Lire LOLPOP, du Cockpit à Performance</b><span>Le Cockpit dit si la semaine a tenu son P2P et d’où vient l’écart. Performance dit où, quand et pourquoi : ses huit icônes et ses six onglets, un par un, jusqu’à la question à poser au point de la semaine.</span></a></li>
@@ -53,7 +58,8 @@ footer{margin-top:48px;color:var(--taupe);font-size:15px}
 <footer>Lieux, équipes et personnes portent des noms fictifs, et les montants en euros sont fictifs.</footer>
 </main>
 <script>
-// Depuis un tableau de bord : « ?page=carburant » met le tutoriel de cette page en premier.
-(function(){var p=new URLSearchParams(location.search).get("page"),l=p&&/^[a-z-]+$/.test(p)&&document.getElementById(p);if(!l||l.tagName!=="LI")return;
-var b=document.getElementById("ici"),s=l.closest("section");b.querySelector("ul").appendChild(l);b.hidden=false;if(!s.querySelector("li"))s.hidden=true})()
+// Depuis un tableau de bord : « ?page=carburant » met le tutoriel de cette page en premier ; plusieurs adresses, séparées par des virgules, gardent leur ordre.
+(function(){var p=new URLSearchParams(location.search).get("page");if(!p||!/^[a-z-]+(,[a-z-]+)*$/.test(p))return;
+var b=document.getElementById("ici"),u=b.querySelector("ul");p.split(",").forEach(function(x){var l=document.getElementById(x);if(!l||l.tagName!=="LI")return;
+var s=l.closest("section");u.appendChild(l);b.hidden=false;if(!s.querySelector("li"))s.hidden=true})})()
 </script></body></html>

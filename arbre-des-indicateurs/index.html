@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no">
+<title>L’arbre des indicateurs de LOLPOP</title>
+<style>
+/* Tutoriels Perfop : feuille commune. Tout est en état final par défaut ; les états de départ ne valent que sous html.anim. */
+:root{--cyan:#00AAC3;--cobalt:#005F7D;--petrole:#09474F;--taupe:#786E64;--orange:#FF6919;--orangeT:#C24A00;--rouge:#E13C55;--givre:#BFE6EC;
+--encre:#23282B;--filet:#D3DBDE;--pale:#E1F4F7;--fond2:#F1F5F6;--vert:#1D8378;--vertF:#DDF1ED;--rougeT:#C8243F;--rougeF:#FBE2E6;--ocre:#A85F00;--ocreF:#FCEFD9;
+--tt:"Trebuchet MS","Lucida Grande","Segoe UI",system-ui,sans-serif;--tx:Arial,"Helvetica Neue",Helvetica,sans-serif;
+--e:cubic-bezier(.22,.61,.36,1);--m:56px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:#fff}
+body{font:17px/1.55 var(--tx);color:var(--encre);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block}
+b{font-weight:700}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.page{max-width:1432px;margin:0 auto;padding:0 var(--m)}
+
+/* ---------- en-tête ---------- */
+.haut{border-top:6px solid var(--cyan)}
+.haut .page{position:relative;padding-top:44px;padding-bottom:20px}
+.haut .logo{position:absolute;right:var(--m);top:40px;width:128px;height:44px}
+.sur{font:700 13px/1.4 var(--tx);letter-spacing:.2em;text-transform:uppercase;color:var(--taupe);padding-right:150px}
+h1{margin-top:18px;max-width:18em;font:700 52px/1.08 var(--tt);letter-spacing:-.01em;color:var(--cobalt);text-wrap:balance}
+.haut .trait{display:block;width:44px;height:3px;margin-top:26px;background:var(--cyan)}
+.accroche{margin-top:22px;max-width:40em;font:20px/1.5 var(--tx);text-wrap:pretty}
+#voir{display:inline-flex;align-items:center;gap:10px;margin-top:22px;min-height:44px;padding:0 20px 0 16px;border-radius:24px;background:var(--cobalt);color:#fff;font:700 15px var(--tx)}
+#voir[hidden]{display:none}
+#voir i{width:0;height:0;border:7px solid transparent;border-left:11px solid currentColor;border-right:0}
+#voir[aria-pressed=true]{background:#fff;color:var(--cobalt);box-shadow:inset 0 0 0 1.5px var(--cobalt)}
+#voir[aria-pressed=true] i{width:11px;height:13px;border:solid currentColor;border-width:0 4px}
+
+/* ---------- sommaire, rubriques et mot de la fin ---------- */
+html{scroll-behavior:smooth}
+.som,.rubrique,.etape,.aparte{scroll-margin-top:12px}
+.som{margin:26px 0 10px;padding:28px 32px 24px;border-radius:14px;background:var(--fond2)}
+.som-t{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}
+.som h2{font-size:23px}
+#reprendre{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:24px;background:var(--cobalt);color:#fff;font:700 15px var(--tx);text-decoration:none}
+#reprendre[hidden]{display:none}
+.som ol,.rubrique ol{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;margin-top:12px}
+.som li a,.rubrique li a{display:flex;align-items:center;gap:14px;min-height:46px;padding:9px 0;border-top:1px solid var(--filet);color:var(--encre);text-decoration:none;font-size:16px;line-height:1.35}
+.som li a:hover span,.rubrique li a:hover span{color:var(--cobalt);text-decoration:underline;text-underline-offset:3px}
+.som li i,.rubrique li i{flex:none;width:28px;font:700 19px/1 var(--tt);color:var(--cobalt)}
+.som.long li a{align-items:flex-start;padding:13px 0}
+.som.long li i{font-size:25px}
+.som li b{display:block}
+.som small{display:block;margin-top:3px;font-size:13.5px;color:var(--taupe)}
+a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.rubrique{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 64px;align-items:start;margin-top:64px;padding:40px 0 30px;border-top:6px solid var(--cobalt)}
+.rno{font:700 13px/1.4 var(--tx);letter-spacing:.16em;text-transform:uppercase;color:var(--taupe)}
+.rubrique h2{margin-top:10px;font-size:37px;line-height:1.12}
+@media (max-width:820px){.rubrique h2{font-size:28px}}
+.rubrique ol{grid-template-columns:1fr;margin-top:0}
+.rubrique li:first-child a{border-top:0}
+.versom{position:fixed;right:18px;bottom:18px;z-index:5;display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px 0 17px;border-radius:24px;background:var(--cobalt);color:#fff;font:700 15px var(--tx);text-decoration:none;box-shadow:0 0 0 2px #fff,0 6px 18px rgba(9,71,79,.28)}
+.versom[hidden]{display:none}
+.versom i{width:15px;height:11px;border:solid currentColor;border-width:2px 0;background:linear-gradient(currentColor,currentColor) 0 50%/100% 2px no-repeat}
+.courage{margin:0 0 64px;text-align:center}
+.route{position:relative;height:104px;border-bottom:3px solid var(--cobalt);overflow:hidden}
+.route .ic{position:absolute;left:50%;bottom:0;width:128px;margin-left:-64px}
+.courage p{margin-top:20px;font:700 34px/1.2 var(--tt);color:var(--cobalt)}
+.anim .courage:not(.la) .route .ic{transform:translateX(-60vw)}
+.anim .courage.la .route .ic{transition:transform 1.9s cubic-bezier(.16,.7,.3,1) .3s}
+
+/* icônes du tableau : elles arrivent en roulant, un temps après le texte */
+.ic{display:inline-block;background:no-repeat 50%/contain}
+.ico{display:block}
+.rubrique .ico{width:132px;max-height:104px;margin-bottom:18px}
+.te{position:relative}
+.te .ico{position:absolute;right:0;top:-8px;width:104px;max-height:80px;background-position:100% 50%}
+.anim .ap:not(.la) .ico{opacity:0;transform:translateX(-70px)}
+.anim .ap.la .ico{transition:opacity .4s ease .35s,transform 1s cubic-bezier(.2,1.2,.35,1) .35s}
+
+/* ---------- une étape : le geste, la capture, une à trois phrases ---------- */
+.etape{display:grid;grid-template-columns:minmax(280px,372px) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:64px;padding:52px 0}
+.etape .te{grid-column:1;grid-row:2}
+.etape .txt{grid-column:1;grid-row:3}
+.etape .fig{grid-column:2;grid-row:1/-1;align-self:center;min-width:0}
+.num{display:block;font:700 60px/1 var(--tt);color:var(--cyan)}
+h2{font:700 29px/1.18 var(--tt);color:var(--cobalt);text-wrap:balance}
+.te h2{margin-top:12px}
+.txt p{margin-top:14px;text-wrap:pretty}
+.txt p:first-child{margin-top:16px}
+.pst{display:inline-block;width:22px;height:22px;margin:0 2px;border-radius:50%;background:var(--orangeT);color:#fff;font:700 13px/22px var(--tx);text-align:center;vertical-align:1px}
+
+.cadre{position:relative;overflow:hidden;border-radius:10px;background:#fff;box-shadow:0 0 0 1px var(--filet),0 12px 32px rgba(9,71,79,.13),0 2px 6px rgba(9,71,79,.08);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fig.etroit .cadre{max-width:340px;margin:0 auto}
+.fig.etroit.fiche .cadre{max-width:500px}
+/* la caméra. À l'arrêt, l'image est posée par sa taille et sa position (--l, --y, --w) : dessinée à sa taille, elle est nette partout.
+   Pendant le mouvement seulement, elle a la largeur du cadre et une transformation l'amène à la zone lue (--t0 vers --t1) : le calque animé reste petit. */
+.cam{position:absolute;left:var(--l);top:var(--y);width:var(--w);background-repeat:no-repeat;background-size:100% 100%;transform-origin:0 0}
+.voile{position:absolute;border-radius:3px;box-shadow:0 0 0 9999px rgba(255,255,255,.46);pointer-events:none}
+.rep{position:absolute;border:2.5px solid var(--orange);border-radius:7px;box-shadow:0 0 0 3px rgba(255,105,25,.2);pointer-events:none}
+.rep b{position:absolute;left:-14px;top:-14px;width:26px;height:26px;border-radius:50%;background:var(--orangeT);box-shadow:0 0 0 2px #fff;color:#fff;font:700 14px/26px var(--tx);text-align:center}
+.rep[data-p=hd] b{left:auto;right:-14px}
+.rep[data-p=bg] b{top:auto;bottom:-14px}
+.rep[data-p=bd] b{left:auto;right:-14px;top:auto;bottom:-14px}
+.rep[data-p=g] b{left:-32px;top:50%;margin-top:-13px}
+.rep[data-p=d] b{left:auto;right:-32px;top:50%;margin-top:-13px}
+.rep::after{content:"";position:absolute;inset:-2.5px;border:2px solid var(--orange);border-radius:7px;opacity:0}
+figcaption{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;margin-top:6px;font:13.5px/1.35 var(--tx);color:var(--taupe)}
+/* le bouton garde sa place quand les animations sont arrêtées : la hauteur de la page ne change pas */
+.rejouer{display:inline-flex;visibility:hidden;flex:none;align-items:center;gap:8px;min-height:44px;margin-left:auto;padding:0 2px 0 10px;font:13.5px var(--tx);color:var(--taupe);transition:color .2s}
+.rejouer:hover{color:var(--cobalt)}
+.rejouer i{width:12px;height:12px;border:1.5px solid currentColor;border-right-color:transparent;border-radius:50%}
+.anim .rejouer{visibility:visible}
+
+/* ---------- l'aparté : une explication dessinée, jouée en quelques temps ---------- */
+.aparte{margin:28px 0;padding:44px 48px 28px;border-radius:14px;background:var(--fond2)}
+.etiq{display:inline-block;padding:5px 12px;border-radius:14px;background:var(--cobalt);color:#fff;font:700 12px/1.3 var(--tx);letter-spacing:.14em;text-transform:uppercase}
+.aparte h2{margin-top:14px;max-width:24em}
+.chapo{margin-top:10px;max-width:44em;text-wrap:pretty}
+.ac{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center;margin-top:30px}
+.dessin{min-width:0;padding:28px 28px 24px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px var(--filet)}
+.pas{list-style:none;counter-reset:pas}
+.pas li{position:relative;counter-increment:pas;padding:0 0 0 40px;font-size:16.5px;line-height:1.5;color:var(--encre);text-wrap:pretty;transition:color .4s}
+.pas li+li{margin-top:16px}
+.pas li::before{content:counter(pas);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--cobalt);color:var(--cobalt);font:700 13.5px/26px var(--tx);text-align:center;transition:background .4s,color .4s}
+.aparte .rejouer{margin-top:8px;margin-left:30px;font-weight:700;color:var(--cobalt)}
+[data-v]{font-variant-numeric:tabular-nums}
+html:not(.anim) .dessin *,html:not(.anim) .rep,html:not(.anim) .voile{transition:none!important}
+
+/* ---------- les pièges, à retenir ---------- */
+.fin{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:64px;padding:60px 0 68px;align-items:start}
+.fin h2{font-size:27px}
+.fin ul{list-style:none;margin-top:8px}
+.pieges li{position:relative;padding:15px 0 15px 30px;border-top:1px solid var(--filet);text-wrap:pretty}
+.pieges li:first-child{border-top:0}
+.pieges li::before{content:"";position:absolute;left:2px;top:23px;width:10px;height:10px;border-radius:2px;background:var(--orange);transform:rotate(45deg)}
+.retenir{padding:32px 36px 30px;border-radius:14px;background:var(--pale)}
+.retenir h2{color:var(--petrole)}
+.retenir li{position:relative;margin-top:16px;padding-left:30px;font-weight:700;color:var(--petrole);text-wrap:pretty}
+.retenir li::before{content:"";position:absolute;left:0;top:11px;width:16px;height:3px;background:var(--cyan)}
+
+/* ---------- pied ---------- */
+.bas{border-top:1px solid var(--filet)}
+.bas .page{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:22px;padding-bottom:26px;font:13.5px/1.45 var(--tx);color:var(--taupe)}
+.bas .logo{flex:none;width:104px;height:36px}
+
+/* ---------- animations : seulement sous html.anim (posé par le script quand les animations sont permises) ---------- */
+@keyframes cam2{from{transform:var(--t0)}to{transform:var(--t1)}}
+@keyframes cam3{0%{transform:var(--t0);animation-timing-function:cubic-bezier(.45,0,.4,1)}46%{transform:var(--tm);animation-timing-function:cubic-bezier(.5,0,.15,1)}100%{transform:var(--t1)}}
+@keyframes onde{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.16,1.5)}}
+@keyframes entree{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.anim .ap:not(.la){opacity:0;transform:translateY(18px)}
+.anim .ap.la{transition:opacity .6s var(--e) calc(var(--r,0)*90ms),transform .6s var(--e) calc(var(--r,0)*90ms)}
+.anim .etape:not(.vu) .cam,.anim .etape.vu .cam:not(.pose):not(.fixe){left:0;top:0;width:100%}
+.anim .etape:not(.vu) .cam{transform:var(--t0)}
+.anim .etape.vu .cam{animation:cam2 1.25s cubic-bezier(.6,0,.2,1) .4s both}
+.anim .etape.vu .cam.trois{animation:cam3 1.9s linear .4s both}
+.anim .etape.vu .cam.fixe,.anim .etape.vu .cam.pose{animation:none}
+.anim .etape:not(.vu) .voile{opacity:0}
+.anim .etape.vu .voile{transition:opacity .5s ease .1s}
+.anim .etape:not(.vu) .rep{opacity:0;transform:scale(1.14)}
+.anim .etape.vu .rep{transition:opacity .35s var(--e) calc(var(--dr,1.7s) + var(--i,0)*.16s),transform .5s var(--e) calc(var(--dr,1.7s) + var(--i,0)*.16s)}
+.anim .etape.vu .rep::after{animation:onde 1s ease-out calc(var(--dr,1.7s) + var(--i,0)*.16s + .25s) both}
+.anim .pas li:not(.dit){opacity:0;transform:translateY(10px)}
+.anim .pas li.dit{transition:opacity .5s var(--e),transform .5s var(--e),color .4s}
+.anim .pas li.ici::before{background:var(--cobalt);color:#fff}
+.anim .aparte.joue .pas li.dit:not(.ici){color:var(--taupe)}
+.haut h1,.haut .sur,.haut .accroche,.haut .trait{animation:entree .7s var(--e) both}
+.haut h1{animation-delay:.08s}.haut .trait{animation-delay:.16s}.haut .accroche{animation-delay:.22s}
+
+/* sans script : la capture reste cadrée sur la zone, nette ; le repère arrive avec le défilement, là où le navigateur sait le faire */
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+html:not(.js) .cadre{view-timeline:--cadre block}
+html:not(.js) .rep{animation:entree linear both;animation-timeline:--cadre;animation-range:entry 100% contain 14%}
+}}
+@media (prefers-reduced-motion:reduce){.haut h1,.haut .sur,.haut .accroche,.haut .trait{animation:none}html{scroll-behavior:auto}}
+
+/* ---------- portable et tablette ---------- */
+@media (max-width:1180px){:root{--m:40px}.etape{column-gap:44px;grid-template-columns:minmax(260px,330px) minmax(0,1fr)}h1{font-size:44px}.ac{gap:40px}.aparte{padding:36px 36px 22px}.fin{gap:44px}}
+
+/* ---------- téléphone tenu debout : le geste, la capture en pleine largeur, puis le texte ---------- */
+@media (max-width:820px){
+.som{margin:22px calc(-1*var(--m)) 0;padding:24px var(--m) 16px;border-radius:0}
+.som ol{grid-template-columns:1fr}
+.som li:first-child a{border-top:0}
+.rubrique{display:block;margin-top:44px;padding:28px 0 6px}
+.rubrique nav{margin-top:18px}
+.versom{right:10px;bottom:10px;width:46px;padding:0;justify-content:center;font-size:0;gap:0}
+.courage{margin-bottom:44px}
+.courage p{font-size:27px}
+:root{--m:20px}
+body{font-size:16.5px}
+.haut .page{padding-top:26px;padding-bottom:6px}
+.haut .logo{position:static;width:96px;height:33px;margin-bottom:22px}
+.sur{font-size:11.5px;letter-spacing:.16em;padding-right:0}
+h1{margin-top:12px;font-size:33px;line-height:1.1}
+.haut .trait{margin-top:20px}
+.accroche{margin-top:18px;font-size:18px}
+.etape{display:block;padding:34px 0 10px}
+.te{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:start}
+.num{font-size:44px;line-height:.95;min-width:26px}
+.te .ico{position:static;width:74px;max-height:54px;margin-left:8px}
+.te:has(.ico){grid-template-columns:auto 1fr auto}
+.te:has(.ico) h2{order:2}.te:has(.ico) .ico{order:3}
+.rubrique .ico{width:104px;max-height:84px;margin-bottom:14px}
+h2{font-size:23px;line-height:1.2}
+.te h2{margin-top:3px}
+.fig{margin:18px calc(-1*var(--m)) 0}
+.cadre{border-radius:0;box-shadow:0 -1px 0 var(--filet),0 1px 0 var(--filet)}
+.fig.etroit .cadre,.fig.etroit.fiche .cadre{box-shadow:0 0 0 1px var(--filet);border-radius:10px;max-width:300px}
+figcaption{margin-top:0;padding:0 var(--m)}
+.txt p:first-child{margin-top:4px}
+.txt p{margin-top:12px}
+.rep{border-width:2px}
+.rep b{width:24px;height:24px;font:700 13px/24px var(--tx);left:-13px;top:-13px}
+.aparte{margin:30px calc(-1*var(--m)) 14px;padding:30px var(--m) 14px;border-radius:0}
+.ac{display:block;margin-top:22px}
+.dessin{padding:20px 16px 18px}
+.pas{margin-top:22px}
+.pas li{font-size:16px}
+.fin{display:block;padding:34px 0 40px}
+.fin h2{font-size:23px}
+.retenir{margin:30px calc(-1*var(--m)) 0;padding:28px var(--m) 30px;border-radius:0}
+.bas .page{flex-direction:column-reverse;align-items:flex-start;gap:14px}
+}
+@media print{.ap,.rep,.voile,.pas li{opacity:1!important;transform:none!important}.cam{left:var(--l)!important;top:var(--y)!important;width:var(--w)!important;transform:none!important;animation:none!important}#voir,.rejouer,.versom{display:none!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.etape,.aparte,.fin section{break-inside:avoid}}
+.ar{position:relative;margin:34px 0 0;padding:0 0 8px}
+.ar-rac{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;position:relative;z-index:1}
+.ar-rac b{padding:11px 26px;border-radius:26px;background:var(--cobalt);color:#fff;font:700 19px/1.2 var(--tt)}
+.ar-outil{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:26px}
+.ar-outil label{font:700 15px var(--tx);color:var(--cobalt)}
+.ar-outil input{flex:1;min-width:220px;max-width:420px;height:46px;padding:0 16px;border:1.5px solid var(--filet);border-radius:24px;font:16px var(--tx);color:var(--encre);background:#fff}
+.ar-outil input:focus{outline:3px solid var(--cyan);outline-offset:2px;border-color:var(--cobalt)}
+.ar-outil p{font-size:14.5px;color:var(--taupe)}
+.ar-th{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.ar-th a{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border-radius:20px;box-shadow:inset 0 0 0 1.5px var(--c);color:var(--c);font:700 14px var(--tx);text-decoration:none}
+.ar-th a:hover{background:var(--fond2)}
+.ar-th small{font-weight:400;font-size:12.5px;color:var(--taupe)}
+.ar-br{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 64px;margin-top:30px;padding-top:26px}
+.ar-br::before{content:"";position:absolute;left:50%;top:0;bottom:40px;width:2px;margin-left:-1px;background:var(--givre)}
+.ar-c{display:flex;flex-direction:column;gap:22px}
+.ar-br section{position:relative;padding:16px 20px 18px;border-radius:10px;border-top:4px solid var(--c);background:#fff;box-shadow:0 0 0 1px var(--filet);scroll-margin-top:14px}
+.ar-br section::before{content:"";position:absolute;top:26px;width:32px;height:2px;background:var(--c)}
+.ar-br section::after{content:"";position:absolute;top:21px;width:12px;height:12px;border-radius:50%;background:var(--c)}
+.ar-c:first-child section::before{right:-33px}.ar-c:first-child section::after{right:-38px}
+.ar-c:last-child section::before{left:-33px}.ar-c:last-child section::after{left:-38px}
+.ar-br h2{font:700 22px/1.2 var(--tt);color:var(--c)}
+.ar-br h2 small{margin-left:8px;font:400 13.5px var(--tx);color:var(--taupe)}
+.ar-br dl{margin-top:4px}
+.ar-br dt{margin-top:14px;font:700 16px/1.35 var(--tx);color:var(--encre)}
+.ar-br dt span{margin-left:8px;font-weight:400;font-size:13.5px;color:var(--taupe);white-space:nowrap}
+.ar-br dd{margin-top:2px;font-size:15.5px;line-height:1.45;color:var(--encre)}
+.ar-br dd small{display:block;margin-top:2px;font-size:13.5px;color:var(--taupe)}
+.ar-br [hidden]{display:none}
+.ar-vide{margin-top:26px;font-size:16px;color:var(--taupe)}
+.ar-sigles{margin:40px 0 56px;padding:22px 26px;border-radius:14px;background:var(--fond2);font-size:15.5px;line-height:1.5}
+.ar-sigles b{color:var(--cobalt)}
+@media (max-width:820px){.ar-br{grid-template-columns:1fr;gap:18px;padding:0 0 0 22px;margin-top:24px}.ar-br::before{left:5px;top:0;bottom:30px;margin:0}
+.ar-c{gap:18px}.ar-br section::before,.ar-c:first-child section::before,.ar-c:last-child section::before{left:-17px;right:auto;width:17px}
+.ar-br section::after,.ar-c:first-child section::after,.ar-c:last-child section::after{left:-22px;right:auto}.ar-rac b{font-size:17px;padding:10px 20px}.ar-sigles{margin:30px 0 40px;padding:18px 18px}}
+@media print{.ar-outil,.ar-th{display:none}.ar-br section{break-inside:avoid}}
+.retour{max-width:1432px;margin:0 auto;padding:14px var(--m)}.retour a{display:inline-block;padding:10px 0;font:700 15px var(--tx);color:var(--cobalt)}
+</style>
+</head>
+<body>
+<nav class="retour"><a href="../">Tous les tutoriels</a></nav>
+<header class="haut"><div class="page">
+<p class="sur">Tutoriel · LOLPOP · Indicateurs</p>
+<h1>L’arbre des indicateurs de LOLPOP</h1>
+<i class="trait"></i>
+<p class="accroche">Les 51 indicateurs du catalogue de LOLPOP, rangés en 10 thèmes, au service des deux objectifs : le CA/TTE et la ponctualité. Pour chacun, son nom complet, son unité, sa définition et son libellé à l’écran.</p>
+</div></header>
+<main class="page">
+<div class="ar">
+<div class="ar-rac"><b>CA/TTE</b><b>Ponctualité</b></div>
+<div class="ar-outil"><label for="cherche">Chercher un indicateur</label><input id="cherche" type="search" autocomplete="off" placeholder="un mot du nom, de la définition ou du libellé"><p id="compte" aria-live="polite"></p></div>
+<nav class="ar-th" aria-label="Thèmes"><a href="#t-indicateurs-cles" style="--c:#005F7D">Indicateurs clés<small>4</small></a><a href="#t-volumes" style="--c:#4A5A6A">Volumes<small>2</small></a><a href="#t-efficacite" style="--c:#2E78B7">Efficacité<small>6</small></a><a href="#t-groupage" style="--c:#4B4FA0">Groupage<small>2</small></a><a href="#t-facturation" style="--c:#1A6B47">Facturation<small>3</small></a><a href="#t-service-patient" style="--c:#2F7F6F">Service patient<small>6</small></a><a href="#t-absenteisme" style="--c:#8A5A00">Absentéisme<small>2</small></a><a href="#t-temps-de-mission" style="--c:#5B3A8E">Temps de mission<small>9</small></a><a href="#t-journee-de-travail" style="--c:#A3264A">Journée de travail<small>11</small></a><a href="#t-modulation" style="--c:#A84E1C">Modulation<small>6</small></a></nav>
+<div class="ar-br"><div class="ar-c"><section id="t-indicateurs-cles" style="--c:#005F7D"><h2>Indicateurs clés<small>4 indicateurs</small></h2><dl><dt>Chiffre d’affaires (CA)<span>€</span></dt><dd>CA HT des missions réalisées, ambulance, UPH et TAP. Les gardes préfectorales sont comptées au moins à leur minimum garanti.<small>Dans LOLPOP : « CA Global »</small></dd><dt>Vitesse opérationnelle<span>km par heure de TTE</span></dt><dd>Kilomètres parcourus par heure de TTE des roulants, trajets à vide et temps hors mission compris.<small>Dans LOLPOP : « Vitesse Opé. »</small></dd><dt>Taux de certification<span>%</span></dt><dd>Part des missions certifiées parmi les missions du périmètre de certification.<small>Dans LOLPOP : « Tx Certif. »</small></dd><dt>Part de salariés en accident du travail<span>%</span></dt><dd>Part des salariés ayant eu au moins une heure d’accident du travail sur la période.<small>Dans LOLPOP : « % Salariés AT »</small></dd></dl></section><section id="t-volumes" style="--c:#4A5A6A"><h2>Volumes<small>2 indicateurs</small></h2><dl><dt>Temps de travail effectif (TTE)<span>heures</span></dt><dd>Heures de travail effectif des roulants en ambulance, TAP et UPH.<small>Dans LOLPOP : « TTE »</small></dd><dt>Roulants par jour<span>nombre</span></dt><dd>Nombre moyen de roulants en poste par jour.<small>Dans LOLPOP : « Roulants/Jr »</small></dd></dl></section><section id="t-efficacite" style="--c:#2E78B7"><h2>Efficacité<small>6 indicateurs</small></h2><dl><dt>CA par heure de mission<span>€ par heure</span></dt><dd>CA HT par heure de mission et par équipier : une heure de mission à deux compte deux heures. Les temps hors mission n’y entrent pas.<small>Dans LOLPOP : « CA / Temps Miss. »</small></dd><dt>CA par équipage<span>€</span></dt><dd>CA HT moyen par équipage et par jour. En ambulance, un équipage compte deux salariés.<small>Dans LOLPOP : « CA / Equip. »</small></dd><dt>Missions par équipage<span>nombre</span></dt><dd>Nombre moyen de missions par roulant et par jour. Une mission en ambulance compte pour chacun des deux équipiers.<small>Dans LOLPOP : « Miss. / Equip. »</small></dd><dt>Missions par journée de 8 h de TTE<span>nombre</span></dt><dd>Missions réalisées par journée de 8 h de TTE. Une mission en ambulance mobilise les heures de deux équipiers.<small>Dans LOLPOP : « Miss. / 8h TTE »</small></dd><dt>CA par mission<span>€</span></dt><dd>CA HT moyen par mission, gardes et forfaits compris.<small>Dans LOLPOP : « CA / Mission »</small></dd><dt>Kilomètres par mission<span>km</span></dt><dd>Kilomètres parcourus en moyenne par mission, trajet à vide compris.<small>Dans LOLPOP : « Km / Mission »</small></dd></dl></section><section id="t-groupage" style="--c:#4B4FA0"><h2>Groupage<small>2 indicateurs</small></h2><dl><dt>Taux de transport simultané, en CA<span>%</span></dt><dd>Part du CA en VSL et taxi réalisée en transport simultané, avec plusieurs patients à bord.<small>Dans LOLPOP : « Tx Sim. (CA) »</small></dd><dt>Taux de transport simultané, en missions<span>%</span></dt><dd>Part des missions en VSL et taxi réalisées en transport simultané, avec plusieurs patients à bord.<small>Dans LOLPOP : « Tx Sim. (Vol) »</small></dd></dl></section><section id="t-facturation" style="--c:#1A6B47"><h2>Facturation<small>3 indicateurs</small></h2><dl><dt>Taux de certification caisse<span>%</span></dt><dd>Part des missions certifiées parmi celles payées par une caisse, facturées en ligne ou sur papier. Taxis exclus.<small>Dans LOLPOP : « Tx Certif Caisse »</small></dd><dt>Taux de certification des missions majorables<span>%</span></dt><dd>Part des missions certifiées parmi celles qui ouvrent droit au tarif majoré.<small>Dans LOLPOP : « Tx Certif FEL »</small></dd><dt>Taux de facturation<span>%</span></dt><dd>Part des missions à l’état « Facturé » parmi toutes les missions de la période.<small>Dans LOLPOP : « Tx Factu. »</small></dd></dl></section><section id="t-service-patient" style="--c:#2F7F6F"><h2>Service patient<small>6 indicateurs</small></h2><dl><dt>Fenêtre horaire moyenne<span>minutes</span></dt><dd>Largeur moyenne de la fenêtre horaire promise, pour les missions qui en ont une.<small>Dans LOLPOP : « Fenêtre moy »</small></dd><dt>Avance moyenne<span>minutes</span></dt><dd>Avance moyenne sur l’horaire, rapportée à toutes les missions dont la ponctualité se calcule.<small>Dans LOLPOP : « Avance moy »</small></dd><dt>Attente moyenne du patient<span>minutes</span></dt><dd>Attente moyenne du patient dans la fenêtre horaire, rapportée à toutes les missions dont la ponctualité se calcule.<small>Dans LOLPOP : « Attente moy »</small></dd><dt>Retard moyen<span>minutes</span></dt><dd>Retard moyen au-delà de l’horaire promis, rapporté à toutes les missions dont la ponctualité se calcule, à l’heure ou non.<small>Dans LOLPOP : « Retard moy »</small></dd><dt>Part de missions de dernière minute<span>%</span></dt><dd>Part des missions réservées moins de 6 h avant leur début, quand le délai de réservation est connu.<small>Dans LOLPOP : « % Dern. min. »</small></dd><dt>Taux de ponctualité<span>%</span></dt><dd>Part des missions à l’heure ou en avance, parmi celles dont la ponctualité se calcule.<small>Dans LOLPOP : « Tx Ponct. »</small></dd></dl></section></div><div class="ar-c"><section id="t-absenteisme" style="--c:#8A5A00"><h2>Absentéisme<small>2 indicateurs</small></h2><dl><dt>Taux d’indisponibilité subie<span>%</span></dt><dd>Part des heures perdues en maladie, accident du travail et arrêt Covid. Semaines closes seulement.<small>Dans LOLPOP : « % Indispo. »</small></dd><dt>Nombre de salariés en accident du travail<span>nombre</span></dt><dd>Nombre de salariés ayant eu au moins une heure d’accident du travail sur la période.<small>Dans LOLPOP : « Nb Salariés AT »</small></dd></dl></section><section id="t-temps-de-mission" style="--c:#5B3A8E"><h2>Temps de mission<small>9 indicateurs</small></h2><dl><dt>Part du TTE en mission<span>%</span></dt><dd>Part du TTE des roulants passée en mission.<small>Dans LOLPOP : « % Tps Miss. »</small></dd><dt>Durée moyenne de mission<span>minutes</span></dt><dd>Durée moyenne d’une mission, du départ à vide à la fin de la dépose. Gardes et forfaits exclus.<small>Dans LOLPOP : « Durée Miss. »</small></dd><dt>Vitesse en mission<span>km/h</span></dt><dd>Kilomètres par mission rapportés à la durée moyenne d’une mission, prise en charge et dépose comprises.<small>Dans LOLPOP : « Vitesse en Miss. »</small></dd><dt>Trajet à vide moyen (HLP)<span>minutes</span></dt><dd>Temps moyen à vide (HLP) entre le début de la mission et l’arrivée chez le patient.<small>Dans LOLPOP : « Trajet HLP »</small></dd><dt>Part du trajet à vide dans la mission (HLP)<span>%</span></dt><dd>Part du trajet à vide (HLP) dans la durée de la mission.<small>Dans LOLPOP : « % HLP »</small></dd><dt>Trajet à vide de la première mission (HLP)<span>minutes</span></dt><dd>Temps moyen à vide (HLP) de la première mission de la journée, jusqu’au premier patient.<small>Dans LOLPOP : « HLP 1re mission »</small></dd><dt>Temps de prise en charge<span>minutes</span></dt><dd>Temps moyen sur place, de l’arrivée chez le patient au départ avec le patient à bord.<small>Dans LOLPOP : « Tps PEC »</small></dd><dt>Temps de conduite<span>minutes</span></dt><dd>Temps moyen de route avec le patient à bord.<small>Dans LOLPOP : « Tps Conduite »</small></dd><dt>Temps de dépose<span>minutes</span></dt><dd>Temps moyen entre l’arrivée à destination et la fin de la mission.<small>Dans LOLPOP : « Tps Dépose »</small></dd></dl></section><section id="t-journee-de-travail" style="--c:#A3264A"><h2>Journée de travail<small>11 indicateurs</small></h2><dl><dt>Amplitude moyenne de la journée<span>heures</span></dt><dd>Durée moyenne de la journée d’un roulant : TTE, pauses et heures annexes.<small>Dans LOLPOP : « Amplitude »</small></dd><dt>Part du TTE disponible<span>%</span></dt><dd>Part du TTE des roulants sans mission ni tâche annexe.<small>Dans LOLPOP : « % Dispo. »</small></dd><dt>Part de la pause dans l’amplitude<span>%</span></dt><dd>Part des pauses dans l’amplitude de la journée.<small>Dans LOLPOP : « % Pause / Amp. »</small></dd><dt>Temps de pause<span>minutes</span></dt><dd>Temps de pause moyen par roulant et par jour.<small>Dans LOLPOP : « Tps Pause »</small></dd><dt>Temps de tâches annexes<span>minutes</span></dt><dd>Temps moyen par roulant et par jour passé en tâches annexes, hors mission.<small>Dans LOLPOP : « Tps Tâches »</small></dd><dt>Part du TTE en tâches annexes<span>%</span></dt><dd>Part du TTE des roulants passée en tâches annexes, hors mission.<small>Dans LOLPOP : « % Tâches »</small></dd><dt>Temps d’embauche et de débauche<span>minutes</span></dt><dd>Temps moyen d’embauche et de débauche additionnés, par roulant et par jour.<small>Dans LOLPOP : « Tps Emb+Déb »</small></dd><dt>Temps d’embauche<span>minutes</span></dt><dd>Temps moyen entre la prise de poste et la première activité, mission ou tâche annexe. Postes de jour.<small>Dans LOLPOP : « Tps Embauche »</small></dd><dt>Temps de débauche<span>minutes</span></dt><dd>Temps moyen entre la fin de la dernière mission et la fin de poste. Postes de jour.<small>Dans LOLPOP : « Tps Débauche »</small></dd><dt>Temps de débauche nette<span>minutes</span></dt><dd>Temps moyen payé après le passage au portail en fin de journée. Secteurs équipés du portail.<small>Dans LOLPOP : « Tps Déb. Nette »</small></dd><dt>Trajet de retour à la base (HLP)<span>minutes</span></dt><dd>Temps moyen entre la fin de la dernière mission et le passage au portail. Secteurs équipés du portail.<small>Dans LOLPOP : « HLP retour base »</small></dd></dl></section><section id="t-modulation" style="--c:#A84E1C"><h2>Modulation<small>6 indicateurs</small></h2><dl><dt>Taux d’insuffisance<span>%</span></dt><dd>Part des heures payées mais non travaillées, rapportée au TTE. Semaines closes, hors administratifs.<small>Dans LOLPOP : « Tx Insuff. »</small></dd><dt>Taux de majoration<span>%</span></dt><dd>Coût des heures supplémentaires et des IDAJ, en part du TTE. Semaines closes seulement.<small>Dans LOLPOP : « Tx Major. »</small></dd><dt>Heures d’insuffisance<span>heures</span></dt><dd>Heures payées mais non travaillées, affichées en négatif. Semaines closes, hors administratifs.<small>Dans LOLPOP : « Vol. Insuff. »</small></dd><dt>Heures supplémentaires à 125 %<span>heures</span></dt><dd>Heures supplémentaires majorées de 25 %. Semaines closes, hors administratifs.<small>Dans LOLPOP : « Vol. HS 125% »</small></dd><dt>Heures supplémentaires à 150 %<span>heures</span></dt><dd>Heures supplémentaires majorées de 50 %. Semaines closes, hors administratifs.<small>Dans LOLPOP : « Vol. HS 150% »</small></dd><dt>Heures d’IDAJ<span>heures</span></dt><dd>Heures d’indemnité de dépassement d’amplitude journalière (IDAJ), due au-delà de 12 h d’amplitude. Semaines closes, hors administratifs.<small>Dans LOLPOP : « Vol. IDAJ »</small></dd></dl></section></div></div>
+<p class="ar-vide" id="vide" hidden>Aucun indicateur ne contient ces mots.</p>
+</div>
+<p class="ar-sigles"><b>TTE</b> : temps de travail effectif. <b>HLP</b> : haut-le-pied, trajet à vide. <b>TAP</b> : transport assis professionnalisé, VSL et taxi. <b>UPH</b> : urgence préhospitalière, la garde. <b>IDAJ</b> : indemnité de dépassement de l’amplitude journalière. <b>P2P</b> : Plan de prod., la cible de l’année.</p>
+</main>
+<footer class="bas"><div class="page"><p>LOLPOP : définitions écrites d’après le calcul de chaque indicateur. Aucune donnée d’exploitation dans cette page. Version du 29/12/2026.</p></div></footer>
+<script>
+(function(){var c=document.getElementById("cherche"),n=document.getElementById("compte"),v=document.getElementById("vide");if(!c)return;
+var nrm=function(s){return s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase()};
+var L=[].map.call(document.querySelectorAll(".ar-br dt"),function(dt){var dd=dt.nextElementSibling;return{dt:dt,dd:dd,s:dt.closest("section"),t:nrm(dt.textContent+" "+dd.textContent)}});
+function f(){var q=nrm(c.value.trim()),k=0;L.forEach(function(o){var ok=!q||o.t.indexOf(q)>=0;o.dt.hidden=o.dd.hidden=!ok;if(ok)k++});
+[].forEach.call(document.querySelectorAll(".ar-br section"),function(s){s.hidden=!s.querySelector("dt:not([hidden])")});
+n.textContent=q?(k+(k>1?" indicateurs trouvés":" indicateur trouvé")):"";v.hidden=k>0}
+c.addEventListener("input",f)})()
+</script>
+</body>
+</html>
